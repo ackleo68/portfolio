@@ -91,7 +91,7 @@ def foot():
 # --------------------------------------------------------------------------
 def card(p):
     if p["index_img"]:
-        cls = "proj-shot tall" if p.get("index_tall") else "proj-shot"
+        cls = "proj-shot fit" if p.get("index_fit") else ("proj-shot tall" if p.get("index_tall") else "proj-shot")
         media = f'<div class="{cls}" data-tilt><img src="{p["index_img"]}" alt="{esc(p["name"])}" loading="lazy"></div>'
     else:
         dark = " dark" if p.get("index_typo") == "dark" else ""

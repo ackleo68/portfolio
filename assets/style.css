@@ -7,9 +7,9 @@
 
 :root{
   /* fonds */
-  --ink:#0A1226;
-  --ink-2:#101A33;
-  --ink-3:#182444;
+  --ink:#0E1B3D;
+  --ink-2:#14264F;
+  --ink-3:#1B3266;
   --paper:#EEF1F7;
   --paper-dim:rgba(238,241,247,.64);
   --paper-faint:rgba(238,241,247,.36);
@@ -79,12 +79,12 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-.035em
 ------------------------------------------------------------------ */
 .site-header{
   position:sticky;top:0;z-index:60;
-  background:rgba(10,18,38,.72);
+  background:rgba(14,27,61,.72);
   backdrop-filter:blur(14px) saturate(120%);
   border-bottom:1px solid transparent;
   transition:border-color .3s var(--ease),background .3s var(--ease);
 }
-.site-header.is-stuck{border-bottom-color:var(--line);background:rgba(10,18,38,.92)}
+.site-header.is-stuck{border-bottom-color:var(--line);background:rgba(14,27,61,.92)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;min-height:76px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--ff-display);
   font-weight:700;font-size:1.02rem;letter-spacing:-.03em;line-height:1.05}
@@ -220,7 +220,7 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-.035em
 }
 .proj-shot.typo.dark{background:var(--accent);border-color:var(--accent)}
 .proj-shot.typo.dark .typo-mark{color:var(--ink)}
-.proj-shot.typo.dark::after{background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(10,18,38,.07) 22px 23px)}
+.proj-shot.typo.dark::after{background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(14,27,61,.07) 22px 23px)}
 
 /* Filtres */
 .filters{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:clamp(28px,4vw,48px)}
@@ -270,7 +270,7 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-.035em
   transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
 }
 .exp-card:hover{background:var(--accent);border-color:var(--accent);color:var(--ink);transform:translateY(-4px)}
-.exp-card:hover .exp-role,.exp-card:hover .exp-type,.exp-card:hover .exp-date{color:rgba(10,18,38,.7)}
+.exp-card:hover .exp-role,.exp-card:hover .exp-type,.exp-card:hover .exp-date{color:rgba(14,27,61,.7)}
 .exp-card.en-cours{border-color:var(--accent)}
 .exp-date{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
 .exp-org{font-family:var(--ff-display);font-size:1.25rem;font-weight:700;letter-spacing:-.025em;line-height:1.05;
@@ -297,7 +297,7 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-.035em
 .step p{margin:0;color:var(--paper-dim);font-size:.98rem;max-width:50ch}
 .step.pivot{background:var(--accent);color:var(--ink);padding-inline:clamp(16px,2vw,32px);border-top-color:var(--accent)}
 .step.pivot .step-n{color:var(--ink)}
-.step.pivot p{color:rgba(10,18,38,.78)}
+.step.pivot p{color:rgba(14,27,61,.78)}
 .step.pivot h3{color:var(--ink)}
 
 /* ------------------------------------------------------------------
@@ -324,7 +324,7 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-.035em
 ------------------------------------------------------------------ */
 .contact{background:var(--accent);color:var(--ink);border-top:none}
 .contact .h2{color:var(--ink)}
-.contact .kicker{color:rgba(10,18,38,.6)}
+.contact .kicker{color:rgba(14,27,61,.6)}
 .contact .kicker::before{background:var(--ink)}
 .contact-mail{
   display:inline-block;margin-top:1.8rem;font-family:var(--ff-display);font-weight:700;
@@ -334,9 +334,9 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-.035em
 }
 .contact-mail:hover{color:var(--paper);border-color:var(--paper)}
 .contact-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.6rem;margin-top:clamp(36px,5vw,72px)}
-.contact-meta div{border-top:1px solid rgba(10,18,38,.25);padding-top:.8rem}
+.contact-meta div{border-top:1px solid rgba(14,27,61,.25);padding-top:.8rem}
 .contact-meta dt{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(10,18,38,.6);margin-bottom:.35rem}
+  color:rgba(14,27,61,.6);margin-bottom:.35rem}
 .contact-meta dd{margin:0;font-size:1rem;font-weight:500}
 
 .footer{padding-block:2.2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;
@@ -391,7 +391,7 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-.035em
 .encadre .enc-mark{grid-column:1 / span 3;font-family:var(--ff-display);font-size:1rem;font-weight:700;
   color:var(--ink);letter-spacing:-.01em;line-height:1.2;text-transform:uppercase}
 .encadre .enc-body{grid-column:5 / span 8}
-.encadre p{margin:0 0 .9rem;color:rgba(10,18,38,.82);max-width:60ch;font-weight:500}
+.encadre p{margin:0 0 .9rem;color:rgba(14,27,61,.82);max-width:60ch;font-weight:500}
 .encadre p:last-child{margin-bottom:0}
 .encadre strong{color:var(--ink)}
 .encadre-sm{margin-top:clamp(20px,3vw,40px)}
@@ -414,7 +414,7 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-.035em
 }
 .comp-chip:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 
-.chip-nav{position:sticky;top:76px;z-index:40;background:rgba(10,18,38,.94);
+.chip-nav{position:sticky;top:76px;z-index:40;background:rgba(14,27,61,.94);
   backdrop-filter:blur(10px);border-block:1px solid var(--line)}
 .chip-nav .wrap{display:flex;flex-wrap:wrap;gap:.4rem;padding-block:.7rem}
 .chip-nav a{
@@ -580,3 +580,52 @@ body::before{content:"";position:fixed;inset:0 auto auto 0;height:2px;width:0;ba
   .timeline .tl-date{grid-column:1 / -1;order:-1}
   .h1{font-size:clamp(2.4rem,11vw,4rem)}
 }
+
+/* ==================================================================
+   IMAGES : jamais coupées, jamais trop grandes
+   Les maquettes d'écran (portrait) sont posées, pas recadrées.
+================================================================== */
+
+/* Hero : bande discrète, on ne recadre plus les visuels */
+.hero-strip{opacity:.42}
+.hero-strip img{object-fit:cover;filter:grayscale(.55) contrast(1.05) brightness(.9)}
+
+/* Cartes projets : cadrage doux, sans zoom écrasant */
+.proj-shot{background:var(--ink-3)}
+.proj-shot img{object-fit:cover;object-position:center top}
+
+/* Une carte "portrait" (maquette d'app, logo vertical) : on montre l'image entière */
+.proj-shot.fit{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
+  padding:clamp(16px,3vw,40px);background:
+    radial-gradient(120% 120% at 50% 0%,rgba(238,241,247,.07),transparent 60%),var(--ink-2)}
+.proj-shot.fit img{width:auto;height:100%;max-height:100%;object-fit:contain;border:1px solid var(--line);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+
+/* Image d'en-tête des pages projet : contenue, centrée, entière */
+.phero-media{display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,56px);
+  background:radial-gradient(120% 120% at 50% -10%,rgba(238,241,247,.08),transparent 62%),var(--ink-2)}
+.phero-media img{width:auto;max-width:100%;height:auto;max-height:min(62vh,620px);object-fit:contain;
+  border:1px solid var(--line-soft);box-shadow:0 40px 80px -40px rgba(0,0,0,.75)}
+
+/* Galerie : chaque visuel entier, taille maîtrisée */
+.gallery{max-width:1180px;margin-inline:auto}
+.gallery figure{display:flex;flex-direction:column;align-items:center}
+.gallery img{width:100%;height:auto;max-height:min(58vh,560px);object-fit:contain;
+  background:var(--ink-2);padding:clamp(10px,1.4vw,20px);border:1px solid var(--line-soft)}
+.gallery figcaption{align-self:flex-start;max-width:60ch}
+.gallery figure.third img{max-height:min(44vh,420px)}
+
+/* Vignettes de compétences/images de section */
+.exp-card img,.comp img{max-height:320px;object-fit:contain}
+
+@media (max-width:760px){
+  .phero-media{padding:14px}
+  .phero-media img{max-height:52vh}
+  .gallery img{max-height:44vh}
+  .proj-shot.fit{padding:14px}
+}
+
+/* En-tête de page projet : visuel contenu, jamais géant */
+.phero-media{max-width:760px;margin-inline:auto;margin-top:clamp(28px,4vw,52px)}
+.phero-media img{max-height:min(58vh,560px)}
+.proj-shot.fit img{box-shadow:none;border:1px solid var(--line)}
