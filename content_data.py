@@ -281,11 +281,11 @@ PROJECTS = [
         type="Projet personnel · Innovation de service",
         role="Identité visuelle, UX et prototype",
         tools="Canva, prototype interactif",
-        hero=None,
-        hero_caption="",
-        index_img=None,
+        hero="assets/img/today-swipe.jpg",
+        hero_caption="Écran de swipe de TODAY : une activité à la fois, prix, distance et note.",
+        index_img="assets/img/today-swipe.jpg",
         index_span="span6",
-        index_typo="light",
+        index_tall=True,
         index_meta="Projet personnel · 2025",
         index_line="Un swipe pour choisir une sortie à plusieurs, en quelques secondes.",
         index_tags=["UX/UI", "MVP", "Product design"],
@@ -333,7 +333,10 @@ PROJECTS = [
         preuves=[
             ("Dossier du projet TODAY", DOCS + "1AYKzA610zqnmK6XsitLKC9TlGI8X3okux78GqlN7xu8/edit", "Google Doc"),
         ],
-        gallery=[],
+        gallery=[
+            ("assets/img/today-swipe.jpg", "Le swipe : une seule activité à la fois, avec le prix, la distance et la note.", "third"),
+            ("assets/img/today-carte.jpg", "La carte : les activités ouvertes autour de l'utilisateur, par catégorie.", "third"),
+        ],
     ),
     dict(
         slug="bretzup",
