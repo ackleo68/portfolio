@@ -92,7 +92,8 @@ def foot():
 def card(p):
     if p["index_img"]:
         cls = "proj-shot fit" if p.get("index_fit") else ("proj-shot tall" if p.get("index_tall") else "proj-shot")
-        media = f'<div class="{cls}" data-tilt><img src="{p["index_img"]}" alt="{esc(p["name"])}" loading="lazy"></div>'
+        pos = f' style="object-position:{p["index_pos"]}"' if p.get("index_pos") else ""
+        media = f'<div class="{cls}" data-tilt><img src="{p["index_img"]}" alt="{esc(p["name"])}" loading="lazy"{pos}></div>'
     else:
         dark = " dark" if p.get("index_typo") == "dark" else ""
         media = f'<div class="proj-shot typo{dark}"><span class="typo-mark">{esc(p["name"])}</span></div>'
@@ -159,7 +160,7 @@ def build_index():
     hero_strip = """    <div class="hero-strip" aria-hidden="true">
       <img src="assets/img/helip-site.jpg" alt="" loading="eager">
       <img src="assets/img/bretz-affiche.jpg" alt="" loading="eager">
-      <img src="assets/img/teen-lion.jpg" alt="" loading="eager">
+      <img src="assets/img/teen-lion-crop.png" alt="" loading="eager">
       <img src="assets/img/helip-bmc.jpg" alt="" loading="eager">
       <img src="assets/img/bretz-rue.jpg" alt="" loading="eager">
       <img src="assets/img/emma-home.jpg" alt="" loading="eager">
