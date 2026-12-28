@@ -179,7 +179,7 @@ def build_index():
         </div>
       </figure>
 
-      <div class="hero-copy">
+      <div class="hero-copy hero-copy-side">
         <p class="kicker">BUT Techniques de Commercialisation · 3e année · IUT de Colmar</p>
         <h1 class="h1 hero-title">
           <span class="line"><span>Léo Ackermann,</span></span>
