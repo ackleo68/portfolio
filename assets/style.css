@@ -875,3 +875,11 @@ body::before{content:"";position:fixed;inset:0 auto auto 0;height:2px;width:0;ba
   .hero-about-wrap .hero-copy-side{grid-column:1 / -1}
   .hero-about-wrap .hero-copy-side{padding-left:calc(clamp(96px,8.6vw,124px) + clamp(20px,3vw,44px))}
 }
+
+/* ------------------------------------------------------------------
+   Hero accueil v2 : titre plus grand, photo plus grande, toujours calées
+------------------------------------------------------------------ */
+.hero-about .hero-title{font-size:clamp(2.4rem,6.2vw,5.4rem);line-height:.86}
+.hero-about-wrap .hero-copy-side{
+  padding-left:calc(clamp(150px,15vw,250px) + clamp(20px,3vw,44px));
+}

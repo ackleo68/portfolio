@@ -157,6 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var frame = document.querySelector(".hero-about .portrait-frame");
   if (!title || !frame) return;
   var fit = function () {
+    /* la photo prend la hauteur des deux lignes du titre */
     if (window.innerWidth <= 900) {
       frame.style.height = ""; frame.style.width = ""; frame.style.top = "";
       return;
