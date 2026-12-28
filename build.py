@@ -337,12 +337,13 @@ def build_index():
 """
 
 
-def pdf_link(projet_slug, page):
-    """Lien profond vers une page précise du dossier PDF du projet."""
-    f = DOSSIERS.get(projet_slug)
-    if not f:
+def pdf_link(projet_slug, page, comp_slug=None):
+    """Lien vers l'extrait PDF qui commence à la page demandée."""
+    if projet_slug not in DOSSIERS:
         return None
-    return f"{f}#page={page}"
+    if comp_slug:
+        return f"assets/preuves/extraits/{projet_slug}-{comp_slug}-p{page}.pdf"
+    return f"{DOSSIERS[projet_slug]}#page={page}"
 
 
 # --------------------------------------------------------------------------
@@ -359,7 +360,7 @@ def build_competences():
             extraits = preuves_pour(c["slug"], slug)
             if extraits:
                 sub = "".join(
-                    f'<li><a class="ex-link" href="{pdf_link(slug, a)}">{esc(lib)}'
+                    f'<li><a class="ex-link" href="{pdf_link(slug, a, c["slug"])}">{esc(lib)}'
                     f'<span class="ex-pages">p. {a}{("–" + str(b)) if b != a else ""}</span></a></li>'
                     for lib, a, b in extraits)
                 pr_items.append(
@@ -562,7 +563,7 @@ def build_project(p, nxt):
         for comp_slug in sorted(seen, key=lambda x: order.get(x, 99)):
             c = COMP_BY_SLUG[comp_slug]
             links = "".join(
-                f'<li><a class="ex-link" href="{pdf_link(p["slug"], a)}">{esc(lib)}'
+                f'<li><a class="ex-link" href="{pdf_link(p["slug"], a, comp_slug)}">{esc(lib)}'
                 f'<span class="ex-pages">p. {a}{("–" + str(b)) if b != a else ""}</span></a></li>'
                 for cs, lib, a, b in extraits_proj if cs == comp_slug)
             groups.append(
