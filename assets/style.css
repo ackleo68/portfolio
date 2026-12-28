@@ -830,3 +830,48 @@ body::before{content:"";position:fixed;inset:0 auto auto 0;height:2px;width:0;ba
 .hero-about-wrap .portrait{align-self:stretch}
 .hero-about-wrap .portrait-frame{height:100%;display:flex;align-items:stretch}
 .hero-about-wrap .portrait-frame img{object-position:50% 14%}
+
+/* Photo calée sur la hauteur exacte des deux lignes du titre (desktop) */
+@media (min-width:901px){
+  .hero-about-wrap{display:grid;grid-template-columns:clamp(110px,13.5vw,190px) 1fr;
+    grid-template-rows:auto 1fr;gap:0 clamp(20px,3vw,44px)}
+  .hero-about-wrap .portrait{grid-column:1;grid-row:1 / span 2;align-self:stretch;
+    display:flex;flex-direction:column;justify-content:flex-start;margin:0}
+  .hero-about-wrap .portrait-frame{width:100%;height:auto;aspect-ratio:auto;flex:1 1 auto;min-height:0}
+  .hero-about-wrap .hero-copy-side{grid-column:2;grid-row:1 / span 2;display:grid;
+    grid-template-rows:auto auto 1fr auto;align-content:start}
+  .hero-about-wrap .hero-copy-side .kicker{margin-bottom:.6rem}
+  .hero-about-wrap .hero-title{margin:0 0 1rem}
+  .hero-about-wrap .hero-actions{margin-top:1.2rem}
+}
+
+
+@media (min-width:901px){
+  .hero-about-wrap .portrait{grid-row:1;align-self:end;display:block}
+  .hero-about-wrap .portrait-frame{
+    height:calc(var(--titre-h, 106px));min-height:0;
+    width:clamp(96px,8.6vw,124px);aspect-ratio:auto;
+  }
+  .hero-about-wrap .hero-copy-side{grid-row:1}
+}
+
+
+@media (min-width:901px){
+  .hero-about-wrap .portrait{align-self:end;margin-top:0}
+}
+
+
+/* Photo : collée aux deux lignes du titre (bas aligné sur la 2e ligne) */
+@media (min-width:901px){
+  .hero-about-wrap .portrait{align-self:end;justify-content:flex-end}
+  .hero-about-wrap .portrait-frame{align-self:flex-end}
+}
+
+
+@media (min-width:901px){
+  .hero-about-wrap{position:relative}
+  .hero-about-wrap .portrait{position:absolute;left:0;top:0;bottom:auto;margin:0}
+  .hero-about-wrap .portrait-frame{position:relative}
+  .hero-about-wrap .hero-copy-side{grid-column:1 / -1}
+  .hero-about-wrap .hero-copy-side{padding-left:calc(clamp(96px,8.6vw,124px) + clamp(20px,3vw,44px))}
+}

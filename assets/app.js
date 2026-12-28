@@ -149,3 +149,29 @@
 document.addEventListener("DOMContentLoaded", function () {
   document.documentElement.classList.add("keys-ready");
 });
+
+
+/* Portrait calé sur la hauteur exacte des deux lignes du titre */
+(function () {
+  var title = document.querySelector(".hero-about .hero-title");
+  var frame = document.querySelector(".hero-about .portrait-frame");
+  if (!title || !frame) return;
+  var fit = function () {
+    if (window.innerWidth <= 900) {
+      frame.style.height = ""; frame.style.width = ""; frame.style.top = "";
+      return;
+    }
+    var r = title.getBoundingClientRect();
+    // photo EXACTEMENT de la hauteur des deux lignes du titre
+    var hh = Math.round(r.height);
+    frame.style.height = hh + "px";
+    frame.style.width = Math.round(hh * 0.75) + "px";
+    // le cadre est positionné en absolu : on le cale sur le haut du titre
+    var box = frame.offsetParent.getBoundingClientRect();
+    frame.style.top = Math.round(r.top - box.top) + "px";
+  };
+  fit();
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.setTimeout(fit, 600);
+})();
