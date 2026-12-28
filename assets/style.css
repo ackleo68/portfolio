@@ -763,3 +763,29 @@ body::before{content:"";position:fixed;inset:0 auto auto 0;height:2px;width:0;ba
 .hook-cta:hover .hook-cta-arrow{transform:translateX(8px)}
 
 .hook-sub{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--paper-dim);max-width:56ch;margin:0 0 clamp(24px,3vw,40px);line-height:1.55}
+
+/* ------------------------------------------------------------------
+   Accueil : récit + galerie personnelle
+------------------------------------------------------------------ */
+.portrait-frame{max-width:132px;border:1px solid var(--line)}
+.portrait-frame img{width:100%;height:auto;object-fit:cover}
+
+.story{max-width:64ch;display:grid;gap:1.15rem;margin-bottom:clamp(40px,5vw,72px)}
+.story p{margin:0;font-size:clamp(1.02rem,1.35vw,1.16rem);line-height:1.68;color:var(--paper-dim)}
+.story .story-lead{font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.45;color:var(--paper);
+  font-family:var(--ff-display);font-weight:500;letter-spacing:-.015em}
+
+.gallery-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);
+  margin-bottom:clamp(44px,6vw,84px)}
+.gallery-story figure{margin:0;display:flex;flex-direction:column;gap:.85rem}
+.gallery-story img{width:100%;height:clamp(230px,34vh,420px);object-fit:cover;object-position:center 35%;
+  border:1px solid var(--line-soft);transition:transform .8s var(--ease),filter .5s var(--ease);filter:saturate(.96)}
+.gallery-story figure:hover img{transform:scale(1.025);filter:saturate(1.05)}
+.gallery-story figcaption{font-size:.9rem;line-height:1.5;color:var(--paper-dim);max-width:46ch}
+.gallery-story figcaption strong{display:block;font-family:var(--ff-display);font-size:1.02rem;
+  letter-spacing:-.01em;color:var(--paper);margin-bottom:.25rem;font-weight:600}
+
+@media (max-width:760px){
+  .gallery-story{grid-template-columns:1fr}
+  .gallery-story img{height:clamp(200px,30vh,320px)}
+}

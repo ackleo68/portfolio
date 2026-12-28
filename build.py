@@ -173,8 +173,10 @@ def build_index():
 <main>
   <section class="hero hero-about">
     <div class="wrap hero-about-wrap">
-      <figure class="portrait" aria-label="Photo de Léo Ackermann, à venir">
-        <div class="portrait-frame"><span>Photo<br>à venir</span></div>
+      <figure class="portrait">
+        <div class="portrait-frame">
+          <img src="assets/img/portrait.jpg" alt="Léo Ackermann">
+        </div>
       </figure>
 
       <div class="hero-copy">
@@ -183,8 +185,8 @@ def build_index():
           <span class="line"><span>Léo Ackermann,</span></span>
           <span class="line"><span>étudiant en <em class="accent" style="font-style:normal">marketing</em>.</span></span>
         </h1>
-        <p class="lead hero-lead">21 ans, à Wittenheim en Alsace. Je fais du marketing en le pratiquant : études de marché,
-          boutiques en ligne, contenus, événements. Ce portfolio montre mes projets et mes expériences, avec les preuves.</p>
+        <p class="lead hero-lead">21 ans, Wittenheim en Alsace. Je fais du marketing en le pratiquant : études de marché,
+          boutiques en ligne, contenus, événements. Ce portfolio montre ce que j'ai fait, et les preuves qui vont avec.</p>
         <div class="hero-actions">
           <a class="btn" href="projets.html">Voir mes projets</a>
           <a class="btn btn-ghost" href="competences.html">Mes compétences</a>
@@ -193,17 +195,117 @@ def build_index():
     </div>
   </section>
 
-  <section class="hook">
+  <section class="section" id="profil">
     <div class="wrap">
-      <p class="hook-line" data-reveal>Six projets, quatre expériences, une seule obsession : <span class="accent">prouver
-        qu'une idée marketing tient debout</span>.</p>
-      <p class="hook-sub" data-reveal>J'ai tout construit moi-même : les études, les maquettes, les contenus. Rien de tout
-        ça n'est raconté ici sans preuve — alors allez voir par vous-même.</p>
-      <a class="hook-cta" href="projets.html" data-reveal>
-        <span class="hook-cta-num">01</span>
-        <span class="hook-cta-txt">N'hésitez pas à aller voir mes différents projets</span>
-        <span class="hook-cta-arrow" aria-hidden="true">→</span>
-      </a>
+      <div class="sec-head" data-reveal>
+        <span class="sec-num">00</span>
+        <h2 class="h2">Moi, en bref</h2>
+      </div>
+
+      <div class="story" data-reveal>
+        <p class="story-lead">J'ai 21 ans et je suis en troisième année de BUT Techniques de Commercialisation à l'IUT de
+          Colmar, parcours marketing digital, e-business et entrepreneuriat. Ce qui me plaît dans ce métier, c'est qu'on
+          ne travaille jamais uniquement sur du papier : une idée devient une marque, une boutique, un événement, une
+          vidéo — et on voit tout de suite si ça fonctionne.</p>
+
+        <p>Pendant ces trois ans, j'ai appris en faisant. J'ai créé une marque de crème solaire en libre-service sur les
+          plages et défendu son business plan comme pour des investisseurs. J'ai monté un site de coaching sportif pour
+          étudiants à moins de huit euros par mois, en dessinant chaque écran. J'ai audité le site d'Emma Matelas et
+          comparé son référencement à ses concurrents. Et j'ai passé un TD à transformer le bretzel alsacien en concept
+          de snacking premium, du packaging jusqu'au prix de vente.</p>
+
+        <p>Aujourd'hui, je monte une boutique TikTok Shop avec un associé, et je travaille en parallèle en Suisse. Ce sont
+          deux façons très différentes d'apprendre le commerce : la première me pousse à produire du contenu tous les
+          jours et à lire les ventes dans des tableaux de bord ; la seconde m'a montré ce que c'est qu'une vraie chaîne
+          logistique, avec ses délais et ses contraintes.</p>
+
+        <p>Ce que je cherche maintenant : un stage ou une alternance en marketing digital, communication ou événementiel,
+          dans une équipe qui me donnera de vrais dossiers à porter. Je sais gérer un projet de bout en bout, je suis à
+          l'aise avec les outils web et je n'ai pas peur de proposer des idées. Ce portfolio a été construit avec cette
+          idée : ne rien affirmer sans pouvoir montrer la preuve.</p>
+      </div>
+
+      <div class="gallery-story" data-stagger>
+        <figure data-reveal>
+          <img src="assets/img/football-jeunes.jpg" alt="Léo entraînant un groupe de jeunes joueurs de football">
+          <figcaption><strong>Le football, depuis plus de dix ans</strong> Joué, puis encadré : j'entraîne aujourd'hui des
+            jeunes sur le terrain. C'est là que j'ai appris à tenir un groupe, à expliquer simplement et à garder le rythme.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img src="assets/img/paris-famille.jpg" alt="Léo avec sa famille devant la tour Eiffel">
+          <figcaption><strong>Les miens, à Paris</strong> Ma famille et ma copine, mes appuis les plus solides. Le temps
+            passé dehors à deux ou à plusieurs, c'est aussi ce qui m'a donné le goût des projets à plusieurs têtes.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img src="assets/img/psg-finale.jpg" alt="Léo devant l'écran géant de la finale PSG – Arsenal">
+          <figcaption><strong>Paris, rouge et bleu</strong> Fan du PSG depuis toujours, j'étais devant l'écran géant pour la
+            finale PSG – Arsenal. Le sport m'a aussi appris à perdre, à revenir et à ne jamais lâcher un objectif.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img src="assets/img/voyage-capvert.jpg" alt="Léo et ses amis tenant le drapeau du Cap-Vert">
+          <figcaption><strong>Le Cap-Vert, et beaucoup d'autres ailleurs</strong> Mexique, Thaïlande, Égypte, Cap-Vert :
+            j'ai voyagé dès que j'ai pu. Ça a forgé ma curiosité pour les cultures et ma capacité à m'adapter vite à un
+            nouvel environnement, deux choses très utiles en commerce.</figcaption>
+        </figure>
+      </div>
+
+      <div class="about-grid" data-stagger>
+        <article class="about-card" data-reveal>
+          <h3 class="h3">Mes passions</h3>
+          <ul class="about-list">
+            <li><strong>Football</strong> 10 ans de pratique, aujourd'hui encadrant de jeunes</li>
+            <li><strong>Marketing &amp; IA</strong> veille sur les tendances, les outils, les nouveaux canaux</li>
+            <li><strong>Musique</strong> très présent au quotidien</li>
+            <li><strong>Cartes Pokémon</strong> collection et suivi du marché</li>
+          </ul>
+        </article>
+
+        <article class="about-card" data-reveal>
+          <h3 class="h3">Mon projet actuel</h3>
+          <p>Une boutique <strong>TikTok Shop</strong> montée avec un associé : choix du produit, boutique, contenu vidéo
+            quotidien, expédition et service client. Un test grandeur réelle du social commerce.</p>
+          <p class="about-link"><a class="link-arrow" href="experiences.html#tiktok-shop">Voir l'expérience <span aria-hidden="true">→</span></a></p>
+        </article>
+
+        <article class="about-card" data-reveal>
+          <h3 class="h3">Mon CV en bref</h3>
+          <ul class="about-list">
+            <li><strong>Formation</strong> BUT TC, 3e année · IUT de Colmar (Université de Haute-Alsace)</li>
+            <li><strong>Parcours</strong> Marketing digital, e-business et entrepreneuriat</li>
+            <li><strong>Expérience</strong> stage US Ittenheim (8 semaines), TikTok Shop, RMA.SA, BELL (Suisse)</li>
+            <li><strong>Outils</strong> Canva, Excel, Google Ads, Meta Ads, Semrush, CapCut</li>
+            <li><strong>Permis</strong> permis B, véhiculé</li>
+          </ul>
+        </article>
+
+        <article class="about-card" data-reveal>
+          <h3 class="h3">Langues</h3>
+          <ul class="about-list">
+            <li><strong>Français</strong> langue maternelle</li>
+            <li><strong>Anglais</strong> niveau B1 / B2</li>
+          </ul>
+        </article>
+
+        <article class="about-card" data-reveal>
+          <h3 class="h3">Où me trouver</h3>
+          <ul class="about-list">
+            <li><strong>Ville</strong> Wittenheim (68270), Alsace</li>
+            <li><strong>Rythme</strong> cours à l'IUT de Colmar, emploi en Suisse</li>
+            <li><strong>Dispo</strong> stage ou alternance en marketing digital</li>
+          </ul>
+          <p class="about-link"><a class="link-arrow" href="a-propos.html">En savoir plus <span aria-hidden="true">→</span></a></p>
+        </article>
+
+        <article class="about-card" data-reveal>
+          <h3 class="h3">Ce que j'aime faire</h3>
+          <ul class="about-list">
+            <li><strong>Étudier un marché</strong> avant de proposer quoi que ce soit</li>
+            <li><strong>Construire</strong> une identité, un site, un support</li>
+            <li><strong>Vendre</strong> et défendre une idée à l'oral</li>
+            <li><strong>Apprendre</strong> un nouvel outil chaque mois</li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
