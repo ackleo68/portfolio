@@ -918,3 +918,35 @@ body::before{content:"";position:fixed;inset:0 auto auto 0;height:2px;width:0;ba
 .doors-compact .door{background:var(--ink-2)}
 .doors-compact .door-alt{background:var(--ink-3)}
 .doors-compact .door-title{margin-top:1.2rem}
+
+/* ------------------------------------------------------------------
+   Preuves par compétence : extraits de dossier cliquables (page précise)
+------------------------------------------------------------------ */
+.ex-groups{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem}
+.ex-group{list-style:none}
+.ex-comp{
+  display:inline-block;font-family:var(--ff-display);font-size:.8rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;text-decoration:none;color:var(--accent);margin-bottom:.45rem;
+}
+.ex-comp:hover{text-decoration:underline}
+.ex-list{list-style:none;margin:0;padding:0 0 0 .9rem;display:grid;gap:.35rem;
+  border-left:1px solid var(--line)}
+.ex-link{
+  display:flex;align-items:baseline;gap:.6rem;text-decoration:none;color:var(--paper-dim);
+  font-size:.9rem;line-height:1.35;border-bottom:0;padding:.15rem 0;
+  transition:color .2s var(--ease);
+}
+.ex-link:hover{color:var(--accent)}
+.ex-pages{
+  flex:none;font-family:var(--ff-text);font-size:.68rem;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--paper-faint);white-space:nowrap;
+}
+.ex-link:hover .ex-pages{color:var(--accent)}
+.ex-full{margin:1.4rem 0 0;font-size:.82rem}
+.ex-full a{text-decoration:none;color:var(--paper-faint);border-bottom:1px solid var(--line)}
+.ex-full a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.ex-full span{color:var(--paper-faint)}
+.proof-plain>li{list-style:none}
+
+/* Sous-liste de preuves dans la page compétences */
+.proof-list .ex-list{margin-top:.5rem;margin-left:.1rem}

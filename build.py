@@ -4,7 +4,7 @@ import html
 import os
 
 from content_data import PROJECTS, MATRIX, STEPS, REGARD_OK, REGARD_KO, REGARD_CHANGE
-from content_plus import EXPERIENCES, COMPLEMENTAIRES, COMPETENCES
+from content_plus import EXPERIENCES, COMPLEMENTAIRES, COMPETENCES, PREUVES, DOSSIERS, preuves_pour
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -337,6 +337,14 @@ def build_index():
 """
 
 
+def pdf_link(projet_slug, page):
+    """Lien profond vers une page précise du dossier PDF du projet."""
+    f = DOSSIERS.get(projet_slug)
+    if not f:
+        return None
+    return f"{f}#page={page}"
+
+
 # --------------------------------------------------------------------------
 # Page compétences
 # --------------------------------------------------------------------------
@@ -346,10 +354,22 @@ def build_competences():
     blocks = []
     for c in COMPETENCES:
         bullets = "".join(f"<li>{esc(b)}</li>" for b in c["bullets"])
-        pr = "".join(
-            f'<li><a href="{slug}.html">{esc(PROJ_BY_SLUG[slug]["name"])}</a>'
-            f'<span>{esc(why)}</span></li>'
-            for slug, why in c["projets"])
+        pr_items = []
+        for slug, why in c["projets"]:
+            extraits = preuves_pour(c["slug"], slug)
+            if extraits:
+                sub = "".join(
+                    f'<li><a class="ex-link" href="{pdf_link(slug, a)}">{esc(lib)}'
+                    f'<span class="ex-pages">p. {a}{("–" + str(b)) if b != a else ""}</span></a></li>'
+                    for lib, a, b in extraits)
+                pr_items.append(
+                    f'<li><a href="{slug}.html">{esc(PROJ_BY_SLUG[slug]["name"])}</a>'
+                    f'<span>{esc(why)}</span><ul class="ex-list">{sub}</ul></li>')
+            else:
+                pr_items.append(
+                    f'<li><a href="{slug}.html">{esc(PROJ_BY_SLUG[slug]["name"])}</a>'
+                    f'<span>{esc(why)}</span></li>')
+        pr = "".join(pr_items)
         ex = "".join(
             f'<li><a href="experiences.html#{slug}">{esc(EXP_BY_SLUG[slug]["org"])}</a>'
             f'<span>{esc(why)}</span></li>'
@@ -530,9 +550,34 @@ def build_project(p, nxt):
     skills = "".join(
         f"<h4>{esc(t)}</h4><ul>{''.join(f'<li>{esc(b)}</li>' for b in bl)}</ul>"
         for t, bl in p["skills"])
-    preuves = "".join(
-        f'<li><a href="{href}">{esc(label)}</a> <span style="color:var(--muted)">({esc(fmt)})</span></li>'
-        for label, href, fmt in p["preuves"])
+    # Preuves du projet : uniquement les extraits qui concernent chaque compétence
+    extraits_proj = PREUVES.get(p["slug"], [])
+    if extraits_proj:
+        groups = []
+        seen = []
+        for comp_slug, lib, a, b in extraits_proj:
+            if comp_slug not in seen:
+                seen.append(comp_slug)
+        order = {c["slug"]: i for i, c in enumerate(COMPETENCES)}
+        for comp_slug in sorted(seen, key=lambda x: order.get(x, 99)):
+            c = COMP_BY_SLUG[comp_slug]
+            links = "".join(
+                f'<li><a class="ex-link" href="{pdf_link(p["slug"], a)}">{esc(lib)}'
+                f'<span class="ex-pages">p. {a}{("–" + str(b)) if b != a else ""}</span></a></li>'
+                for cs, lib, a, b in extraits_proj if cs == comp_slug)
+            groups.append(
+                f'<li class="ex-group"><a class="ex-comp" href="competences.html#{comp_slug}">'
+                f'{c["num"]} · {esc(c["short"])}</a><ul class="ex-list">{links}</ul></li>')
+        dossier = DOSSIERS.get(p["slug"])
+        preuves = ("<li><ul class=\"ex-groups\">" + "".join(groups) + "</ul></li>" if groups else "")
+        preuves_full = (f'<p class="ex-full"><a href="{dossier}">Dossier complet '
+                        f'<span>({esc(p["preuves"][0][2] if p["preuves"] else "PDF")})</span></a></p>'
+                        if dossier else "")
+    else:
+        preuves = "".join(
+            f'<li><a href="{href}">{esc(label)}</a> <span style="color:var(--muted)">({esc(fmt)})</span></li>'
+            for label, href, fmt in p["preuves"])
+        preuves_full = ""
 
     if p["gallery"]:
         figs = "".join(
@@ -606,8 +651,8 @@ def build_project(p, nxt):
       <div class="prose-body"><p>{esc(p['transfert'])}</p></div>
     </div>
     <div class="prose" data-reveal>
-      <div class="prose-side"><h3>Preuves</h3></div>
-      <div class="prose-body"><ul>{preuves}</ul></div>
+      <div class="prose-side"><h3>Preuves<br>par compétence</h3></div>
+      <div class="prose-body"><ul class="proof-plain">{preuves}</ul>{preuves_full}</div>
     </div>
   </section>
 {gallery}

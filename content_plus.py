@@ -263,3 +263,66 @@ COMPETENCES = [
         niveau=2,
     ),
 ]
+
+
+# --------------------------------------------------------------------------
+# Preuves par section (pages des dossiers PDF)
+# projet -> [(competence, libellé, page début, page fin), ...]
+# --------------------------------------------------------------------------
+DOSSIERS = {
+    "helipsea": "assets/preuves/dossier-helipsea.pdf",
+    "teen-gains": "assets/preuves/dossier-teen-gains.pdf",
+    "emma-matelas": "assets/preuves/dossier-emma-matelas.pdf",
+    "bretzup": "assets/preuves/dossier-bretzup.pdf",
+}
+
+PREUVES = {
+    "helipsea": [
+        ("marketing-strategique", "Étude de marché, analyse externe et SWOT", 84, 86),
+        ("marketing-strategique", "Segmentation et ciblage", 143, 146),
+        ("marketing-mix", "Prix psychologique et politique tarifaire", 129, 131),
+        ("marketing-mix", "Axes de communication (4P)", 119, 122),
+        ("vente", "Argumentaire et qualification des prospects", 178, 184),
+        ("marketing-digital", "Stratégie de promotion et approche inbound", 170, 173),
+        ("contenu-social", "Actions outbound : cold calling, LinkedIn", 178, 180),
+        ("evenementiel", "Stratégie de communication et lancement", 203, 206),
+        ("organisation", "Dossier financier et conclusion", 226, 232),
+    ],
+    "teen-gains": [
+        ("marketing-strategique", "Étude de marché et tendances Gen Z", 9, 11),
+        ("marketing-strategique", "Concurrents et modèles économiques", 11, 14),
+        ("marketing-mix", "SWOT du projet", 14, 15),
+        ("marketing-mix", "Modèle d'abonnement et tarifs", 49, 54),
+        ("ecommerce", "Présentation du projet et offre en ligne", 31, 33),
+        ("marketing-digital", "Objectifs de trafic et SEO", 18, 19),
+        ("contenu-social", "Positionnement éditorial et réseaux", 31, 34),
+        ("design-ux", "Identité visuelle et logo", 43, 45),
+    ],
+    "emma-matelas": [
+        ("marketing-strategique", "Diagnostic SWOT d'Emma Matelas", 162, 164),
+        ("marketing-strategique", "Benchmark Tediber", 126, 135),
+        ("marketing-strategique", "Benchmark Hypnia", 143, 151),
+        ("marketing-digital", "Audit technique et performance du site", 110, 113),
+        ("marketing-digital", "Audit éditorial et SEO", 113, 116),
+        ("contenu-social", "Audit des réseaux sociaux", 4, 6),
+        ("contenu-social", "Stratégie de contenu et Community Boost", 93, 100),
+        ("design-ux", "Audit ergonomique et parcours utilisateur", 110, 116),
+        ("vente", "Audit marketing et commercial", 117, 120),
+    ],
+    "bretzup": [
+        ("marketing-strategique", "Segmentation et ciblage", 8, 10),
+        ("marketing-strategique", "Positionnement", 11, 11),
+        ("marketing-mix", "Politique de prix", 12, 14),
+        ("marketing-mix", "Marketing mix 10P", 22, 27),
+        ("vente", "Politique de prix et coût de revient", 12, 14),
+        ("contenu-social", "Communication et réseaux sociaux", 15, 17),
+        ("marketing-digital", "Digital et présence en ligne", 20, 21),
+        ("evenementiel", "Actions événementielles et marchés de Noël", 66, 68),
+        ("design-ux", "Identité de marque et packaging", 15, 17),
+    ],
+}
+
+
+def preuves_pour(comp_slug, projet_slug):
+    """Preuves d'un projet qui concernent une compétence précise."""
+    return [(lib, a, b) for (c, lib, a, b) in PREUVES.get(projet_slug, []) if c == comp_slug]
