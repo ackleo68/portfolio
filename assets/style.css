@@ -794,9 +794,9 @@ body::before{content:"";position:fixed;inset:0 auto auto 0;height:2px;width:0;ba
 /* Portrait à gauche du titre, côte à côte */
 .hero-about-wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,44px);align-items:start}
 .hero-about-wrap .portrait{grid-column:1;align-self:start;margin-top:.2rem}
-.hero-about-wrap .portrait-frame{max-width:168px;border:1px solid var(--line);background:var(--ink-2);
+.hero-about-wrap .portrait-frame{max-width:168px;border:1px solid var(--line);background:#EDEDED;
   aspect-ratio:3/4;overflow:hidden}
-.hero-about-wrap .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.hero-about-wrap .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .hero-about-wrap .hero-copy-side{grid-column:2}
 .hero-about-wrap .hero-lead{max-width:52ch}
 
