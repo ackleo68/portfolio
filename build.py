@@ -170,29 +170,41 @@ def build_index():
                      "Portfolio de Léo Ackermann, étudiant en 3e année de BUT Techniques de Commercialisation à l'IUT de Colmar. Six projets, quatre expériences, neuf compétences démontrées par des preuves.")}
 {nav("")}
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
+  <section class="hero hero-about">
+    <div class="wrap hero-about-wrap">
+      <figure class="portrait" aria-label="Photo de Léo Ackermann, à venir">
+        <div class="portrait-frame"><span>Photo<br>à venir</span></div>
+      </figure>
+
       <div class="hero-copy">
         <p class="kicker">BUT Techniques de Commercialisation · 3e année · IUT de Colmar</p>
         <h1 class="h1 hero-title">
-          <span class="line"><span>Je ne raconte</span></span>
-          <span class="line"><span>pas mes projets,</span></span>
-          <span class="line"><span>je les <em class="accent" style="font-style:normal">analyse</em>.</span></span>
+          <span class="line"><span>Léo Ackermann,</span></span>
+          <span class="line"><span>étudiant en <em class="accent" style="font-style:normal">marketing</em>.</span></span>
         </h1>
-        <div class="hero-bottom">
-          <p class="lead hero-lead">Six projets, neuf compétences, quatre expériences : chaque affirmation renvoie à sa preuve.</p>
-          <div class="hero-actions">
-            <a class="btn" href="projets.html">Voir les projets</a>
-            <a class="btn btn-ghost" href="competences.html">Chercher une compétence</a>
-          </div>
-          <span class="hero-scroll">Défiler</span>
+        <p class="lead hero-lead">21 ans, à Wittenheim en Alsace. Je fais du marketing en le pratiquant : études de marché,
+          boutiques en ligne, contenus, événements. Ce portfolio montre mes projets et mes expériences, avec les preuves.</p>
+        <div class="hero-actions">
+          <a class="btn" href="projets.html">Voir mes projets</a>
+          <a class="btn btn-ghost" href="competences.html">Mes compétences</a>
         </div>
       </div>
     </div>
-{hero_strip}
   </section>
 
-{ticker}
+  <section class="hook">
+    <div class="wrap">
+      <p class="hook-line" data-reveal>Six projets, quatre expériences, une seule obsession : <span class="accent">prouver
+        qu'une idée marketing tient debout</span>.</p>
+      <p class="hook-sub" data-reveal>J'ai tout construit moi-même : les études, les maquettes, les contenus. Rien de tout
+        ça n'est raconté ici sans preuve — alors allez voir par vous-même.</p>
+      <a class="hook-cta" href="projets.html" data-reveal>
+        <span class="hook-cta-num">01</span>
+        <span class="hook-cta-txt">N'hésitez pas à aller voir mes différents projets</span>
+        <span class="hook-cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
 
   <section class="section" id="projets">
     <div class="wrap">
