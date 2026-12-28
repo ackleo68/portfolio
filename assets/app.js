@@ -157,11 +157,11 @@ document.addEventListener("DOMContentLoaded", function () {
   var frame = document.querySelector(".hero-about .portrait-frame");
   if (!title || !frame) return;
   var fit = function () {
-    /* la photo prend la hauteur des deux lignes du titre */
-    if (window.innerWidth <= 900) {
-      frame.style.height = ""; frame.style.width = ""; frame.style.top = "";
-      return;
-    }
+    /* le portrait est maintenant dans la grille : on neutralise le calage */
+    frame.style.height = ""; frame.style.width = ""; frame.style.top = "";
+    var cp = document.querySelector(".hero-about-wrap .hero-copy-side");
+    if (cp) cp.style.paddingLeft = "";
+    return;
     var r = title.getBoundingClientRect();
     // photo EXACTEMENT de la hauteur des deux lignes du titre
     var hh = Math.round(r.height);
