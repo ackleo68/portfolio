@@ -54,7 +54,7 @@ def head(title, desc):
 
 
 def nav(current=""):
-    links = [("index.html#projets", "Projets"),
+    links = [("projets.html", "Projets"),
              ("competences.html", "Compétences"),
              ("experiences.html", "Expériences"),
              ("a-propos.html", "À propos"),
@@ -182,7 +182,7 @@ def build_index():
         <div class="hero-bottom">
           <p class="lead hero-lead">Six projets, neuf compétences, quatre expériences : chaque affirmation renvoie à sa preuve.</p>
           <div class="hero-actions">
-            <a class="btn" href="#projets">Voir les projets</a>
+            <a class="btn" href="projets.html">Voir les projets</a>
             <a class="btn btn-ghost" href="competences.html">Chercher une compétence</a>
           </div>
           <span class="hero-scroll">Défiler</span>
@@ -198,18 +198,34 @@ def build_index():
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <span class="sec-num">01</span>
-        <h2 class="h2">Six projets, de la SAÉ au terrain</h2>
-        <p class="note">Quatre SAÉ et TD de mon cursus, deux projets menés en dehors des cours. Chaque fiche suit la même grille : contexte, ressources, réalisation, ce que je ferais autrement, transférabilité, preuves.</p>
+        <h2 class="h2">Deux terrains, un même métier</h2>
+        <p class="note">D'un côté les projets menés en cours à l'IUT, de l'autre mes expériences professionnelles. Chaque bloc ouvre une page qui montre tout : les images, les preuves, ce que j'en ai tiré.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filtrer les projets">
-        <button type="button" data-filter="all" aria-pressed="true">Tous</button>
-        <button type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
-        <button type="button" data-filter="digital" aria-pressed="false">Digital</button>
-        <button type="button" data-filter="design" aria-pressed="false">Design</button>
-        <button type="button" data-filter="terrain" aria-pressed="false">Personnel</button>
-      </div>
-      <div class="projects" data-stagger>
-{cards}
+      <div class="doors" data-stagger>
+        <a class="door" href="projets.html" data-reveal>
+          <span class="door-kicker">4 projets · SAÉ et TD</span>
+          <h3 class="door-title">Projets menés<br>en cours</h3>
+          <p class="door-line">Les SAÉ de mon cursus : HELIP'SEA, TEEN GAINS, EMMA MATELAS, BRETZ'UP.</p>
+          <span class="door-open">Voir les projets <span aria-hidden="true">→</span></span>
+          <span class="door-strip" aria-hidden="true">
+            <img src="assets/img/helip-site.jpg" alt="" loading="eager">
+            <img src="assets/img/teen-lion-crop.png" alt="" loading="eager">
+            <img src="assets/img/emma-home.jpg" alt="" loading="eager">
+            <img src="assets/img/bretz-rue.jpg" alt="" loading="eager">
+          </span>
+        </a>
+        <a class="door door-alt" href="experiences.html" data-reveal>
+          <span class="door-kicker">4 expériences · stage, emploi, entrepreneuriat</span>
+          <h3 class="door-title">Expériences<br>professionnelles</h3>
+          <p class="door-line">US Ittenheim, TikTok Shop, RMA.SA, BELL (Suisse) : le travail réel, avec les chiffres.</p>
+          <span class="door-open">Voir les expériences <span aria-hidden="true">→</span></span>
+          <span class="door-strip" aria-hidden="true">
+            <img src="assets/img/bretz-affiche.jpg" alt="" loading="eager">
+            <img src="assets/img/helip-bmc.jpg" alt="" loading="eager">
+            <img src="assets/img/bretz-borne.jpg" alt="" loading="eager">
+            <img src="assets/img/bretz-phone.jpg" alt="" loading="eager">
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -228,23 +244,10 @@ def build_index():
     </div>
   </section>
 
-  <section class="section" id="experiences">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="sec-num">03</span>
-        <h2 class="h2">Expériences professionnelles</h2>
-        <p class="note">Un stage de huit semaines, une activité entrepreneuriale, deux emplois : ce qui s'est passé hors des cours, avec les chiffres quand j'en ai.</p>
-      </div>
-      <div class="exp-list" data-stagger>
-{exps}
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="demarche">
     <div class="wrap demarche-grid">
       <div class="demarche-intro" data-reveal>
-        <span class="sec-num">04</span>
+        <span class="sec-num">03</span>
         <h2 class="h2">La méthode : six questions posées à chaque projet</h2>
         <p class="note" style="margin-top:1rem">C'est ce questionnaire qui transforme un dossier rendu en compétence démontrable. Je l'applique à l'identique depuis le début du S5, ce qui me permet de comparer mes projets entre eux.</p>
       </div>
@@ -257,7 +260,7 @@ def build_index():
   <section class="section" id="regard">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <span class="sec-num">05</span>
+        <span class="sec-num">04</span>
         <h2 class="h2">Ce que cet outil ne fait pas encore</h2>
         <p class="note">Un portfolio est un objet en travail. Voilà ce qu'il fait bien, ce qu'il ne fait pas, et ce que je change ensuite.</p>
       </div>
@@ -441,6 +444,14 @@ def build_experiences():
       <a class="pback" href="index.html">← Accueil</a>
       <h1 class="h1 ptitle"><span class="line"><span>Expériences professionnelles</span></span></h1>
       <p class="lead plead">Un stage de huit semaines en communication, une activité de vente en ligne, deux emplois : ce que chaque expérience m'a appris, et ce qu'elle prouve.</p>
+      <div class="exp-strip" data-reveal>
+        <img src="assets/img/bretz-affiche.jpg" alt="">
+        <img src="assets/img/helip-bmc.jpg" alt="">
+        <img src="assets/img/bretz-borne.jpg" alt="">
+        <img src="assets/img/bretz-phone.jpg" alt="">
+        <img src="assets/img/emma-home.jpg" alt="">
+        <img src="assets/img/helip-site.jpg" alt="">
+      </div>
     </div>
   </section>
 
@@ -625,12 +636,65 @@ def build_apropos():
 """
 
 
+# --------------------------------------------------------------------------
+# Page Projets (grille d'images cliquable)
+# --------------------------------------------------------------------------
+IUT_SLUGS = ["helipsea", "teen-gains", "emma-matelas", "bretzup"]
+
+
+def build_projets():
+    cards = []
+    for slug in IUT_SLUGS:
+        p = PROJ_BY_SLUG[slug]
+        if p.get("index_img"):
+            cls = "proj-shot fit" if p.get("index_fit") else ("proj-shot tall" if p.get("index_tall") else "proj-shot")
+            pos = f' style="object-position:{p["index_pos"]}"' if p.get("index_pos") else ""
+            media = f'<div class="{cls}" data-tilt><img src="{p["index_img"]}" alt="{esc(p["name"])}" loading="lazy"{pos}></div>'
+        else:
+            media = f'<div class="proj-shot typo"><span class="typo-mark">{esc(p["name"])}</span></div>'
+        tags = "".join(f"<li>{esc(t)}</li>" for t in p["index_tags"])
+        cards.append(f"""      <a class="proj span6" href="{slug}.html" data-reveal>
+        {media}
+        <div class="proj-top">
+          <span class="proj-meta">{esc(p['index_meta'])}</span>
+          <span class="proj-meta">{p['num']}</span>
+        </div>
+        <h3 class="proj-title">{esc(p['name'])} <span class="arrow" aria-hidden="true">→</span></h3>
+        <p class="proj-line">{esc(p['index_line'])}</p>
+        <ul class="tags">{tags}</ul>
+      </a>""")
+
+    return f"""{head("Projets menés en cours — Léo Ackermann",
+                     "Les SAÉ et TD de Léo Ackermann à l'IUT de Colmar : HELIP'SEA, TEEN GAINS, EMMA MATELAS, BRETZ'UP.")}
+{nav("Projets")}
+<main>
+  <section class="phead">
+    <div class="wrap">
+      <a class="pback" href="index.html">← Accueil</a>
+      <h1 class="h1 ptitle"><span class="line"><span>Projets en cours</span></span></h1>
+      <p class="lead plead">Quatre projets menés à l'IUT : SAÉ de création d'entreprise, création de site, analyse digitale, TD de marketing. Chaque image ouvre la fiche complète.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="projects" data-stagger>
+{chr(10).join(cards)}
+      </div>
+    </div>
+  </section>
+</main>
+{foot()}
+"""
+
+
 def main():
     pages = {
         "index.html": build_index(),
         "competences.html": build_competences(),
         "experiences.html": build_experiences(),
         "a-propos.html": build_apropos(),
+        "projets.html": build_projets(),
     }
     for i, p in enumerate(PROJECTS):
         pages[p["slug"] + ".html"] = build_project(p, PROJECTS[(i + 1) % len(PROJECTS)])

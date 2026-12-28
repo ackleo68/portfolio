@@ -629,3 +629,65 @@ body::before{content:"";position:fixed;inset:0 auto auto 0;height:2px;width:0;ba
 .phero-media{max-width:760px;margin-inline:auto;margin-top:clamp(28px,4vw,52px)}
 .phero-media img{max-height:min(58vh,560px)}
 .proj-shot.fit img{box-shadow:none;border:1px solid var(--line)}
+
+/* ==================================================================
+   ACCUEIL : deux grandes portes (projets IUT / expériences pro)
+================================================================== */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.door{
+  position:relative;display:flex;flex-direction:column;text-decoration:none;overflow:hidden;
+  min-height:clamp(420px,52vh,560px);padding:clamp(22px,3vw,44px);
+  background:var(--ink-2);border:1px solid var(--line);
+  transition:transform .5s var(--ease),border-color .4s var(--ease),background .4s var(--ease);
+}
+.door:hover{border-color:var(--accent);transform:translateY(-6px)}
+.door-alt{background:var(--ink-3)}
+.door-kicker{font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.door-title{
+  font-family:var(--ff-display);font-size:clamp(2rem,4.4vw,3.8rem);font-weight:700;letter-spacing:-.04em;
+  line-height:.92;text-transform:uppercase;margin:auto 0 .8rem;position:relative;z-index:2;
+}
+.door-line{position:relative;z-index:2;margin:0 0 1.4rem;color:var(--paper-dim);max-width:34ch;font-size:.98rem}
+.door-open{
+  position:relative;z-index:2;display:inline-flex;align-items:center;gap:.6rem;align-self:flex-start;
+  font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  border-bottom:1px solid var(--accent);padding-bottom:.25rem;
+}
+.door-open span{transition:transform .35s var(--ease)}
+.door:hover .door-open span{transform:translateX(6px)}
+.door-strip{
+  position:absolute;left:0;right:0;bottom:0;height:46%;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;opacity:.5;
+  mask-image:linear-gradient(to top,black 30%,transparent);
+  -webkit-mask-image:linear-gradient(to top,black 30%,transparent);
+  transition:opacity .5s var(--ease);
+}
+.door:hover .door-strip{opacity:.72}
+.door-strip img{width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.9)}
+
+/* Bande d'images de la page expériences */
+.exp-strip{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:clamp(28px,4vw,52px);
+  border:1px solid var(--line-soft);
+}
+.exp-strip img{width:100%;height:clamp(110px,16vh,190px);object-fit:cover;object-position:center 40%;
+  filter:saturate(.92)}
+
+@media (max-width:900px){
+  .doors{grid-template-columns:1fr}
+  .door{min-height:360px}
+  .exp-strip{grid-template-columns:repeat(3,1fr)}
+}
+
+
+/* Portes : lisibilité garantie sur les photos */
+.door::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(14,27,61,.92) 0%,rgba(14,27,61,.86) 42%,rgba(14,27,61,.55) 78%,rgba(14,27,61,.8) 100%);
+}
+.door-alt::after{
+  background:linear-gradient(180deg,rgba(27,50,102,.92) 0%,rgba(27,50,102,.86) 42%,rgba(27,50,102,.55) 78%,rgba(27,50,102,.8) 100%);
+}
+.door-strip{opacity:.62}
+.door:hover .door-strip{opacity:.78}
+.door-title,.door-line,.door-kicker,.door-open{text-shadow:0 2px 24px rgba(14,27,61,.55)}
