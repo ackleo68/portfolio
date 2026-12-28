@@ -211,7 +211,7 @@ def build_index():
           comparé son référencement à ses concurrents. Et j'ai passé un TD à transformer le bretzel alsacien en concept
           de snacking premium, du packaging jusqu'au prix de vente.</p>
 
-        <p>Aujourd'hui, je monte une boutique TikTok Shop avec un associé, et je travaille en parallèle en Suisse. Ce sont
+        <p>Aujourd'hui, je monte une boutique TikTok Shop avec un associé et je développe ma propre activité d'achat-revente de vêtements et de maroquinerie. Ce sont
           deux façons très différentes d'apprendre le commerce : la première me pousse à produire du contenu tous les
           jours et à lire les ventes dans des tableaux de bord ; la seconde m'a montré ce que c'est qu'une vraie chaîne
           logistique, avec ses délais et ses contraintes.</p>
@@ -474,7 +474,7 @@ def build_experiences():
         for org, role, d in COMPLEMENTAIRES)
 
     return f"""{head("Expériences — Léo Ackermann",
-                     "Expériences professionnelles de Léo Ackermann : stage US Ittenheim, TikTok Shop, RMA.SA, BELL.")}
+                     "Expériences professionnelles de Léo Ackermann : stage US Ittenheim, TikTok Shop, RMA.SA, BELL, achat-revente de vêtements et maroquinerie.")}
 {nav("Expériences")}
 <main>
   <section class="phead">
