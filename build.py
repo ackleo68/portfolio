@@ -54,7 +54,8 @@ def head(title, desc):
 
 
 def nav(current=""):
-    links = [("projets.html", "Projets"),
+    links = [("index.html", "Accueil"),
+             ("projets.html", "Projets"),
              ("competences.html", "Compétences"),
              ("experiences.html", "Expériences"),
              ("a-propos.html", "À propos"),
@@ -168,7 +169,7 @@ def build_index():
 """
     return f"""{head("Léo Ackermann — Portfolio BUT Techniques de Commercialisation",
                      "Portfolio de Léo Ackermann, étudiant en 3e année de BUT Techniques de Commercialisation à l'IUT de Colmar. Six projets, quatre expériences, neuf compétences démontrées par des preuves.")}
-{nav("")}
+{nav("Accueil")}
 <main>
   <section class="hero hero-about">
     <div class="wrap hero-about-wrap">
