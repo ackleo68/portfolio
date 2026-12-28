@@ -883,3 +883,9 @@ body::before{content:"";position:fixed;inset:0 auto auto 0;height:2px;width:0;ba
 .hero-about-wrap .hero-copy-side{
   padding-left:calc(clamp(150px,15vw,250px) + clamp(20px,3vw,44px));
 }
+
+
+/* Cadrage serré sur le visage dans le hero */
+@media (min-width:901px){
+  .hero-about-wrap .portrait-frame img{object-position:50% 26%}
+}

@@ -165,11 +165,15 @@ document.addEventListener("DOMContentLoaded", function () {
     var r = title.getBoundingClientRect();
     // photo EXACTEMENT de la hauteur des deux lignes du titre
     var hh = Math.round(r.height);
+    var ww = Math.max(Math.round(hh * 1.12), 250);
     frame.style.height = hh + "px";
-    frame.style.width = Math.round(hh * 0.75) + "px";
+    frame.style.width = ww + "px";
     // le cadre est positionné en absolu : on le cale sur le haut du titre
     var box = frame.offsetParent.getBoundingClientRect();
     frame.style.top = Math.round(r.top - box.top) + "px";
+    // la colonne de texte s'écarte d'autant
+    var copy = document.querySelector(".hero-about-wrap .hero-copy-side");
+    if (copy) copy.style.paddingLeft = (ww + 34) + "px";
   };
   fit();
   window.addEventListener("resize", fit);
